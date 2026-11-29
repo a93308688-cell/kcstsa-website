@@ -671,13 +671,22 @@ footer{background:#0A1C3A;color:#8C9AB3;padding:60px 0 30px;font-size:14px}
       <form id="form" class="rv d1" novalidate>
         <div class="ftype" id="ftype"><button type="button" data-t="join" class="on" onclick="kcMode('join')"><span class="ko">협회 가입 [무료]</span><span class="zh">加入协会 [免费]</span></button><button type="button" data-t="kic" onclick="kcMode('kic')"><span class="ko">한중혁신대회 참가 신청 [무료]</span><span class="zh">中韩创新大赛报名 [免费]</span></button></div>
         <div class="row">
-          <div class="f"><label><span class="ko">성함 *</span><span class="zh">姓名 *</span></label><input name="name" autocomplete="name"></div>
-          <div class="f"><label><span class="ko">회사·기관명 *</span><span class="zh">公司/机构 *</span></label><input name="org" autocomplete="organization"></div>
+          <div class="f"><label><span class="ko">기업명 *</span><span class="zh">公司名称 *</span></label><input name="org" autocomplete="organization"></div>
+          <div class="f"><label><span class="ko">대표자명 *</span><span class="zh">公司代表姓名 *</span></label><input name="ceo"></div>
         </div>
         <div class="row">
-          <div class="f"><label><span class="ko">연락처</span><span class="zh">联系电话</span></label><input name="phone" autocomplete="tel"></div>
+          <div class="f"><label><span class="ko">담당자 성함 *</span><span class="zh">负责人姓名 *</span></label><input name="name" autocomplete="name"></div>
+          <div class="f"><label><span class="ko">직책 *</span><span class="zh">负责人职务 *</span></label><input name="pos"></div>
+        </div>
+        <div class="row">
+          <div class="f"><label><span class="ko">연락처 *</span><span class="zh">联系电话 *</span></label><input name="phone" autocomplete="tel"></div>
           <div class="f"><label><span class="ko">이메일 *</span><span class="zh">邮箱 *</span></label><input name="email" type="email" autocomplete="email"></div>
         </div>
+        <div class="row">
+          <div class="f"><label><span class="ko">홈페이지 (선택)</span><span class="zh">网站（可选）</span></label><input name="web" placeholder="https://"></div>
+          <div class="f"><label><span class="ko">본점 주소 *</span><span class="zh">公司总部地址 *</span></label><input name="addr" autocomplete="street-address"></div>
+        </div>
+        <div class="f"><label><span class="ko">제품·기술 소개 *</span><span class="zh">产品·技术介绍 *</span></label><textarea name="intro" style="min-height:80px" placeholder="회사의 주요 제품이나 기술을 2~3줄로 소개해 주세요."></textarea></div>
         
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
         <div class="f"><label id="msgLbl"><span class="ko">문의·요청사항 (선택)</span><span class="zh">咨询·请求事项（可选）</span></label><textarea name="msg"></textarea></div>
@@ -771,13 +780,13 @@ footer{background:#0A1C3A;color:#8C9AB3;padding:60px 0 30px;font-size:14px}
     e.preventDefault();
     var f=e.target,zh=b.classList.contains('zh'),note=document.getElementById('note'),btn=f.querySelector('button[type=submit]');
     if(f._honey&&f._honey.value)return;
-    if(!f.name.value.trim()||!f.org.value.trim()||!f.email.value.trim()){
+    if(['org','ceo','name','pos','phone','email','addr','intro'].some(function(n){return !f[n].value.trim();})){
       note.textContent=zh?'请填写所有必填项（*）。':'필수 항목(*)을 모두 입력해 주십시오.';note.classList.add('show');return;}
     if(!f.agree.checked){note.textContent=zh?'请同意我们收集和使用您的个人信息。':'개인정보 수집·이용에 동의해 주십시오.';note.classList.add('show');return;}
     var data={
       '_subject':(MODE==='kic'?'[한중혁신대회 참가 신청] ':'[KCSTSA 협회 가입] ')+f.org.value+' / '+f.name.value,
       '_template':'table','_captcha':'false','_replyto':f.email.value,
-      '성함':f.name.value,'회사·기관':f.org.value,'연락처':f.phone.value,'이메일':f.email.value,
+      '기업명':f.org.value,'대표자':f.ceo.value,'담당자':f.name.value,'직책':f.pos.value,'연락처':f.phone.value,'이메일':f.email.value,'홈페이지':f.web.value||'-','본점 주소':f.addr.value,'제품·기술 소개':f.intro.value,
       '신청 구분':MODE==='kic'?'한중혁신대회 참가 신청':'협회 가입','요청사항·참가 아이템':f.msg.value||'-','소식 메일 수신 동의':f.news.checked?'예':'아니오','작성 언어':zh?'中文':'한국어'
     };
     btn.disabled=true;btn.style.opacity=.6;
@@ -793,7 +802,7 @@ footer{background:#0A1C3A;color:#8C9AB3;padding:60px 0 30px;font-size:14px}
     var lbl=MODE==='kic'?'한중혁신대회 참가 신청':'KCSTSA 협회 가입';var sum='['+lbl+'] '+no+'\n';for(var k in data){if(k.charAt(0)!=='_')sum+=k+': '+data[k]+'\n';}sum+='\n접수 경로: kcstsa.or.kr '+(MODE==='kic'?'한중혁신대회 참가 신청(무료)':'협회 가입(무료)');
     try{
       fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({no:no,source:MODE==='kic'?'kcstsa.or.kr 한중혁신대회 참가 신청':'kcstsa.or.kr 협회 가입',co:f.org.value,nm:f.name.value,ph:f.phone.value,em:f.email.value,ind:MODE==='kic'?'한중혁신대회 참가':'협회 가입',msg:f.msg.value||'-',member:true,summary:sum})})
+        body:JSON.stringify({no:no,source:MODE==='kic'?'kcstsa.or.kr 한중혁신대회 참가 신청':'kcstsa.or.kr 협회 가입',co:f.org.value,ceo:f.ceo.value,nm:f.name.value,pos:f.pos.value,ph:f.phone.value,em:f.email.value,web:f.web.value,addr:f.addr.value,prod:f.intro.value,ind:MODE==='kic'?'한중혁신대회 참가':'협회 가입',msg:f.msg.value||'-',member:true,summary:sum})})
       .then(function(){
         note.textContent=MODE==='kic'?(zh?('已收到您的报名（编号 '+no+'）。确认邮件及会员代码将发送至您的邮箱。'):('참가 신청이 접수되었습니다. (접수번호 '+no+') 확인 메일과 회원 코드를 메일로 보내 드립니다.')):(zh?('已收到您的注册申请（编号 '+no+'）。完成会员注册后，我们将向您发送通知邮件。'):('가입 신청이 접수되었습니다. (접수번호 '+no+') 회원 등록 후 안내 메일을 보내 드리겠습니다.'));
         f.reset();btn.disabled=false;btn.style.opacity=1;
