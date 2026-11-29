@@ -83,6 +83,12 @@ header.on .burger i{background:var(--ink)}
 .btn-line{border-color:rgba(255,255,255,.75);color:#fff}
 .btn-line:hover{background:#fff;color:var(--navy)}
 .btn-navy{background:var(--navy);color:#fff}
+.btn-blue{background:#1F6FEB;color:#fff}
+.btn-blue:hover{background:#3B82F6}
+.ftype{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.ftype button{flex:1 1 180px;padding:12px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.ftype button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.ftype button[data-t=kic].on{border-color:#1F6FEB;background:#1F6FEB}
 .btn-navy:hover{background:var(--navy3)}
 .dots{position:absolute;z-index:3;bottom:120px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
 .dots button{width:10px;height:10px;border-radius:10px;border:0;background:rgba(255,255,255,.45);transition:.3s;padding:0}
@@ -427,8 +433,9 @@ footer{background:#0A1C3A;color:#8C9AB3;padding:60px 0 30px;font-size:14px}
     <h1><span class="ko">한중과학기술서비스협회</span><span class="zh">韩中科学技术服务协会</span></h1>
     <p class="lead"><span class="ko">한·중 과학기술과 비즈니스 교류를 촉진하고,<br>양국 기업과 기관의 투자·기술협력·시장진출을 실질적 성과로 연결합니다.</span><span class="zh">促进中韩科技与商务交流，<br>将两国企业与机构的投资、技术合作与市场拓展转化为实际成果。</span></p>
     <div class="btns">
-      <a href="https://kcai.my" target="_blank" rel="noopener" class="btn btn-red" style="background:#C8A96E;color:#0B1F3A"><span class="ko">무료 AI 진단 받기</span><span class="zh">免费AI诊断</span></a>
-      <a href="#contact" class="btn btn-red"><span class="ko">협회 가입하기 [무료]</span><span class="zh">加入协会 [免费]</span></a>
+      <a href="#contact" class="btn btn-red" onclick="window.kcMode&&kcMode('join')"><span class="ko">협회 가입하기 [무료]</span><span class="zh">加入协会 [免费]</span></a>
+      <a href="#contact" class="btn btn-blue" onclick="window.kcMode&&kcMode('kic')"><span class="ko">한중혁신대회 신청하기 [무료]</span><span class="zh">中韩创新大赛报名 [免费]</span></a>
+      <a href="https://kcai.my" target="_blank" rel="noopener" class="btn btn-red" style="background:#C8A96E;color:#0B1F3A"><span class="ko">AI 진단 받기 [유료]</span><span class="zh">AI诊断 [付费]</span></a>
     </div>
   </div>
   <div class="dots" id="dots"><button class="act" aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button></div>
@@ -442,7 +449,7 @@ footer{background:#0A1C3A;color:#8C9AB3;padding:60px 0 30px;font-size:14px}
     <div>
       <span class="kc-tag">NEW · kcai.my</span>
       <h2><span class="ko">AI 중국진출지원센터</span><span class="zh">AI中国进入支援中心</span></h2>
-      <p><span class="ko">기업·투자 매칭, 의료기기 인허가, 중국 마케팅, B2B 소싱까지 협회의 AI 서비스는 모두 kcai.my 한곳에서 신청합니다. 진단은 무료이고, 이후 실행 지원은 진단 결과에 맞춰 안내드립니다.</span><span class="zh">无论是企业与投资对接、医疗器械审批、中国市场营销，还是B2B采购，协会的AI服务均可通过kcai.my一站式申请。诊断服务免费，后续的执行支持将根据诊断结果为您提供指导。</span></p>
+      <p><span class="ko">기업·투자 매칭, 의료기기 인허가, 중국 마케팅, B2B 소싱까지 협회의 AI 서비스는 모두 kcai.my 한곳에서 신청합니다. 진단 결과에 맞춰 실행 지원까지 안내드립니다.</span><span class="zh">无论是企业与投资对接、医疗器械审批、中国市场营销，还是B2B采购，协会的AI服务均可通过kcai.my一站式申请。我们将根据诊断结果为您提供后续执行支持。</span></p>
     </div>
     <a class="kc-btn" href="https://kcai.my" target="_blank" rel="noopener"><span class="ko">kcai.my 바로가기</span><span class="zh">前往 kcai.my</span> &rarr;</a>
   </div>
@@ -650,7 +657,7 @@ footer{background:#0A1C3A;color:#8C9AB3;padding:60px 0 30px;font-size:14px}
 <!-- CONTACT -->
 <section id="contact">
   <div class="wrap">
-    <div class="st rv"><span class="en">Join KCSTSA</span><h2><span class="ko">협회 가입 [무료]</span><span class="zh">加入协会 [免费]</span></h2><p><span class="ko">가입비 없이 협회 회원 기업으로 등록됩니다. 한·중 행사·매칭·지원 소식을 메일로 보내 드리며, 협력 문의도 함께 남기실 수 있습니다.</span><span class="zh">无需缴纳入会费即可注册成为协会会员企业。我们将通过电子邮件向您发送中韩活动、对接及支持的相关资讯，您也可一并留下合作咨询。</span></p></div>
+    <div class="st rv"><span class="en">Join KCSTSA</span><h2 id="ctTitle"><span class="ko">협회 가입 [무료]</span><span class="zh">加入协会 [免费]</span></h2><p id="ctDesc"><span class="ko">가입비 없이 협회 회원 기업으로 등록됩니다. 한·중 행사·매칭·지원 소식을 메일로 보내 드리며, 협력 문의도 함께 남기실 수 있습니다.</span><span class="zh">无需缴纳入会费即可注册成为协会会员企业。我们将通过电子邮件向您发送中韩活动、对接及支持的相关资讯，您也可一并留下合作咨询。</span></p></div>
     <div class="ct">
       <div class="ct-info rv">
         <h3><span class="ko">한중과학기술서비스협회</span><span class="zh">韩中科学技术服务协会</span></h3>
@@ -662,6 +669,7 @@ footer{background:#0A1C3A;color:#8C9AB3;padding:60px 0 30px;font-size:14px}
         </ul>
       </div>
       <form id="form" class="rv d1" novalidate>
+        <div class="ftype" id="ftype"><button type="button" data-t="join" class="on" onclick="kcMode('join')"><span class="ko">협회 가입 [무료]</span><span class="zh">加入协会 [免费]</span></button><button type="button" data-t="kic" onclick="kcMode('kic')"><span class="ko">한중혁신대회 참가 신청 [무료]</span><span class="zh">中韩创新大赛报名 [免费]</span></button></div>
         <div class="row">
           <div class="f"><label><span class="ko">성함 *</span><span class="zh">姓名 *</span></label><input name="name" autocomplete="name"></div>
           <div class="f"><label><span class="ko">회사·기관명 *</span><span class="zh">公司/机构 *</span></label><input name="org" autocomplete="organization"></div>
@@ -672,10 +680,10 @@ footer{background:#0A1C3A;color:#8C9AB3;padding:60px 0 30px;font-size:14px}
         </div>
         
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
-        <div class="f"><label><span class="ko">문의·요청사항 (선택)</span><span class="zh">咨询·请求事项（可选）</span></label><textarea name="msg"></textarea></div>
+        <div class="f"><label id="msgLbl"><span class="ko">문의·요청사항 (선택)</span><span class="zh">咨询·请求事项（可选）</span></label><textarea name="msg"></textarea></div>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:4px 0 14px;cursor:pointer"><input type="checkbox" name="agree" style="margin-top:3px"><span><span class="ko">개인정보 수집·이용(회원 관리·상담 목적)에 동의합니다 (필수)</span><span class="zh">我同意收集和使用个人信息（用于会员管理及咨询，必选）</span></span></label>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:0 0 14px;cursor:pointer"><input type="checkbox" name="news" checked style="margin-top:3px"><span><span class="ko">협회 행사·지원 소식 메일 수신에 동의합니다 (선택)</span><span class="zh">我同意接收协会活动及资助资讯的邮件（可选）</span></span></label>
-        <button class="btn btn-navy" type="submit"><span class="ko">무료로 가입하기</span><span class="zh">免费注册</span></button>
+        <button class="btn btn-navy" type="submit" id="fsub"><span class="ko">무료로 가입하기</span><span class="zh">免费注册</span></button>
         <div class="note" id="note"></div>
       </form>
     </div>
@@ -750,7 +758,15 @@ footer{background:#0A1C3A;color:#8C9AB3;padding:60px 0 30px;font-size:14px}
 
   // form — kcstsa@nate.com 으로 바로 전송 (FormSubmit). 실패 시 메일 앱으로 대체
   var GAS_URL='https://script.google.com/macros/s/AKfycbwhMKo9UDzOIid9JTI2yPc_ReHQ24IUEXhlxIXBA4eaCPp2y6DO6Wj-Lovg7dx7OFo/exec'; // kcai.my 공용 구글 시트 신청 DB → kcstsa@nate.com 알림
-  var form=document.getElementById('form');
+  var form=document.getElementById('form'),MODE='join';
+  var TX={join:{t:'<span class="ko">협회 가입 [무료]</span><span class="zh">加入协会 [免费]</span>',d:'<span class="ko">가입비 없이 협회 회원 기업으로 등록됩니다. 한·중 행사·매칭·지원 소식을 메일로 보내 드리며, 협력 문의도 함께 남기실 수 있습니다.</span><span class="zh">无需缴纳入会费即可注册成为协会会员企业。我们将通过电子邮件向您发送中韩活动、对接及支持的相关资讯，您也可一并留下合作咨询。</span>',m:'<span class="ko">문의·요청사항 (선택)</span><span class="zh">咨询·请求事项（可选）</span>',s:'<span class="ko">무료로 가입하기</span><span class="zh">免费注册</span>',c:'btn btn-navy'},
+    kic:{t:'<span class="ko">한중혁신대회 참가 신청 [무료]</span><span class="zh">中韩创新大赛报名 [免费]</span>',d:'<span class="ko">참가비 없이 신청하실 수 있습니다. 접수 후 협회 담당자가 대회 일정과 참가 절차를 안내해 드립니다.</span><span class="zh">报名免费。提交后，协会负责人将为您介绍大赛日程及参赛流程。</span>',m:'<span class="ko">참가 아이템·기술 소개 (선택)</span><span class="zh">参赛项目·技术介绍（可选）</span>',s:'<span class="ko">무료로 참가 신청하기</span><span class="zh">免费报名</span>',c:'btn btn-blue'}};
+  window.kcMode=function(t){MODE=(t==='kic')?'kic':'join';var x=TX[MODE];
+    document.getElementById('ctTitle').innerHTML=x.t;document.getElementById('ctDesc').innerHTML=x.d;document.getElementById('msgLbl').innerHTML=x.m;
+    var sb=document.getElementById('fsub');sb.innerHTML=x.s;sb.className=x.c;
+    [].forEach.call(document.querySelectorAll('#ftype button'),function(bt){bt.classList.toggle('on',bt.getAttribute('data-t')===MODE)});};
+  function kicHash(){if(location.hash==='#kic'){kcMode('kic');document.getElementById('contact').scrollIntoView();}}
+  window.addEventListener('hashchange',kicHash);kicHash();
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var f=e.target,zh=b.classList.contains('zh'),note=document.getElementById('note'),btn=f.querySelector('button[type=submit]');
@@ -759,10 +775,10 @@ footer{background:#0A1C3A;color:#8C9AB3;padding:60px 0 30px;font-size:14px}
       note.textContent=zh?'请填写所有必填项（*）。':'필수 항목(*)을 모두 입력해 주십시오.';note.classList.add('show');return;}
     if(!f.agree.checked){note.textContent=zh?'请同意我们收集和使用您的个人信息。':'개인정보 수집·이용에 동의해 주십시오.';note.classList.add('show');return;}
     var data={
-      '_subject':'[KCSTSA 협회 가입] '+f.org.value+' / '+f.name.value,
+      '_subject':(MODE==='kic'?'[한중혁신대회 참가 신청] ':'[KCSTSA 협회 가입] ')+f.org.value+' / '+f.name.value,
       '_template':'table','_captcha':'false','_replyto':f.email.value,
       '성함':f.name.value,'회사·기관':f.org.value,'연락처':f.phone.value,'이메일':f.email.value,
-      '문의·요청사항':f.msg.value||'-','소식 메일 수신 동의':f.news.checked?'예':'아니오','작성 언어':zh?'中文':'한국어'
+      '신청 구분':MODE==='kic'?'한중혁신대회 참가 신청':'협회 가입','요청사항·참가 아이템':f.msg.value||'-','소식 메일 수신 동의':f.news.checked?'예':'아니오','작성 언어':zh?'中文':'한국어'
     };
     btn.disabled=true;btn.style.opacity=.6;
     note.textContent=zh?'正在发送…':'전송 중입니다…';note.classList.add('show');
@@ -773,13 +789,13 @@ footer{background:#0A1C3A;color:#8C9AB3;padding:60px 0 30px;font-size:14px}
       btn.disabled=false;btn.style.opacity=1;
     }
     var dt=new Date(),pd=function(n){return (n<10?'0':'')+n};
-    var no='KCSTSA-'+String(dt.getFullYear()).slice(2)+pd(dt.getMonth()+1)+pd(dt.getDate())+'-'+pd(dt.getHours())+pd(dt.getMinutes())+pd(dt.getSeconds());
-    var sum='[KCSTSA 협회 가입] '+no+'\n';for(var k in data){if(k.charAt(0)!=='_')sum+=k+': '+data[k]+'\n';}sum+='\n접수 경로: kcstsa.or.kr 협회 가입(무료)';
+    var no=(MODE==='kic'?'KIC-':'KCSTSA-')+String(dt.getFullYear()).slice(2)+pd(dt.getMonth()+1)+pd(dt.getDate())+'-'+pd(dt.getHours())+pd(dt.getMinutes())+pd(dt.getSeconds());
+    var lbl=MODE==='kic'?'한중혁신대회 참가 신청':'KCSTSA 협회 가입';var sum='['+lbl+'] '+no+'\n';for(var k in data){if(k.charAt(0)!=='_')sum+=k+': '+data[k]+'\n';}sum+='\n접수 경로: kcstsa.or.kr '+(MODE==='kic'?'한중혁신대회 참가 신청(무료)':'협회 가입(무료)');
     try{
       fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({no:no,source:'kcstsa.or.kr 협회 가입',co:f.org.value,nm:f.name.value,ph:f.phone.value,em:f.email.value,ind:'협회 가입',msg:f.msg.value||'-',member:true,summary:sum})})
+        body:JSON.stringify({no:no,source:MODE==='kic'?'kcstsa.or.kr 한중혁신대회 참가 신청':'kcstsa.or.kr 협회 가입',co:f.org.value,nm:f.name.value,ph:f.phone.value,em:f.email.value,ind:MODE==='kic'?'한중혁신대회 참가':'협회 가입',msg:f.msg.value||'-',member:true,summary:sum})})
       .then(function(){
-        note.textContent=zh?('已收到您的注册申请（编号 '+no+'）。完成会员注册后，我们将向您发送通知邮件。'):('가입 신청이 접수되었습니다. (접수번호 '+no+') 회원 등록 후 안내 메일을 보내 드리겠습니다.');
+        note.textContent=MODE==='kic'?(zh?('已收到您的报名（编号 '+no+'）。确认邮件及会员代码将发送至您的邮箱。'):('참가 신청이 접수되었습니다. (접수번호 '+no+') 확인 메일과 회원 코드를 메일로 보내 드립니다.')):(zh?('已收到您的注册申请（编号 '+no+'）。完成会员注册后，我们将向您发送通知邮件。'):('가입 신청이 접수되었습니다. (접수번호 '+no+') 회원 등록 후 안내 메일을 보내 드리겠습니다.'));
         f.reset();btn.disabled=false;btn.style.opacity=1;
       }).catch(fallback);
     }catch(err){fallback();}
